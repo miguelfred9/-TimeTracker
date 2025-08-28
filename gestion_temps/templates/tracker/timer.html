@@ -1,0 +1,24 @@
+{% extends 'tracker/base.html' %}
+{% load static %}
+
+{% block title %}Timer{% endblock %}
+
+{% block content %}
+<h2>⏱️ Timer intégré</h2>
+
+<select id="activite">
+  {% for activite in activites %}
+    <option value="{{ activite.id }}">{{ activite.nom }}</option>
+  {% endfor %}
+</select>
+
+<div id="timer" style="font-size: 2em; margin: 20px 0;">00:00:00</div>
+
+<button id="startBtn" class="btn btn-success">▶️ Démarrer</button>
+<button id="stopBtn" class="btn btn-danger">⏹️ Arrêter</button>
+
+<script src="{% static 'tracker/js/timer.js' %}"></script>
+<script>
+  const csrftoken = '{{ csrf_token }}';
+</script>
+{% endblock %}

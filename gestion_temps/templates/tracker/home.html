@@ -1,0 +1,38 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<div class="container text-center py-5">
+    <h1 class="display-4 mb-3">📘 TimeTracker</h1>
+    <li class="nav-item">
+       <span >Bienvenue, {{ user.username }}</span>
+    </li>
+    <p class="lead mb-4">Gérez intelligemment votre temps entre études, maison, téléphone, loisirs...</p>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'liste_activites' %}" class="btn btn-primary btn-lg">
+            🎯 Voir mes activités
+        </a>
+    {% else %}
+        <a href="{% url 'login' %}" class="btn btn-success btn-lg me-2">🔐 Connexion</a>
+        <a href="{% url 'register' %}" class="btn btn-outline-success btn-lg">🆕 Créer un compte</a>
+    {% endif %}
+
+    <hr class="my-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <h5>📅 Planifiez</h5>
+            <p>Organisez vos journées et vos priorités facilement.</p>
+        </div>
+        <div class="col-md-4">
+            <h5>⏱️ Suivez</h5>
+            <p>Enregistrez le temps passé sur chaque activité.</p>
+        </div>
+        <div class="col-md-4">
+            <h5>📊 Analysez</h5>
+            <p>Visualisez vos statistiques avec des graphiques dynamiques.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

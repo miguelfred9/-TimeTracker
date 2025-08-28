@@ -1,0 +1,31 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Mes temps enregistrés{% endblock %}
+{% block content %}
+<h2 class="mb-3">Historique du temps</h2>
+<a href="{% url 'ajouter_temps' %}" class="btn btn-success mb-3">➕ Ajouter du temps</a>
+
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th>Activité</th>
+            <th>Date</th>
+            <th>Durée (min)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in temps %}
+        <tr>
+            <td>{{ t.activite.nom }}</td>
+            <td>{{ t.date }}</td>
+            <td>{{ t.duree_minutes }}</td>
+            <td>
+                <a href="{% url 'supprimer_temps' t.pk %}" class="btn btn-sm btn-danger">Supprimer</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">Aucun temps enregistré.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

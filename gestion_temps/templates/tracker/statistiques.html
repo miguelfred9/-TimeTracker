@@ -1,0 +1,92 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Statistiques{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">📊 Vos statistiques de la semaine</h2>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    Temps passé chaque jour
+                </div>
+                <div class="card-body">
+                    <canvas id="chartJour" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    Répartition par activité
+                </div>
+                <div class="card-body">
+                    <canvas id="chartCat" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js via CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const chartJour = new Chart(document.getElementById('chartJour'), {
+        type: 'bar',
+        data: {
+            labels: {{ labels_jour|safe }},
+            datasets: [{
+                label: 'Temps (minutes)',
+                data: {{ data_jour|safe }},
+                backgroundColor: '#007bff'
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 15 }
+                }
+            },
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Activité quotidienne'
+                }
+            }
+        }
+    });
+
+    const chartCat = new Chart(document.getElementById('chartCat'), {
+        type: 'doughnut',
+        data: {
+            labels: {{ labels_cat|safe }},
+            datasets: [{
+                label: 'Répartition',
+                data: {{ data_cat|safe }},
+                backgroundColor: [
+                    '#28a745',
+                    '#ffc107',
+                    '#dc3545',
+                    '#17a2b8',
+                    '#6f42c1'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Répartition par catégorie'
+                },
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}
